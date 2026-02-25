@@ -1,0 +1,1683 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MoMoBoUkAmI - Plateforme Construction</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --admin-color: #8e44ad;
+            --client-color: #3498db;
+            --entreprise-color: #2ecc71;
+            --finance-color: #f39c12;
+            --suivi-color: #e74c3c;
+            --construction-color: #1abc9c;
+            --paiement-color: #9b59b6;
+            --loyer-color: #34495e;
+            --bg-light: #f8f9fa;
+            --bg-dark: #2c3e50;
+        }
+        
+        body {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                        url("https://images.unsplash.com/photo-1504307651254-35680f356dfd?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80") 
+                        no-repeat center center/cover;
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.97);
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            padding: 40px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid var(--construction-color);
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .logo-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--construction-color), var(--client-color));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+        }
+        
+        h1 {
+            color: var(--bg-dark);
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+        }
+        
+        .tagline {
+            color: #5d6d7e;
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+        
+        .user-selector {
+            background: var(--bg-light);
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+        
+        .user-selector h3 {
+            color: var(--bg-dark);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .user-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .user-btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 50px;
+            background: white;
+            color: var(--bg-dark);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        
+        .user-btn:hover, .user-btn.active {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .user-btn.admin { border-left: 5px solid var(--admin-color); }
+        .user-btn.client { border-left: 5px solid var(--client-color); }
+        .user-btn.entreprise { border-left: 5px solid var(--entreprise-color); }
+        .user-btn.finance { border-left: 5px solid var(--finance-color); }
+        .user-btn.construction { border-left: 5px solid var(--construction-color); }
+        .user-btn.paiement { border-left: 5px solid var(--paiement-color); }
+        .user-btn.suivi { border-left: 5px solid var(--suivi-color); }
+        .user-btn.loyer { border-left: 5px solid var(--loyer-color); }
+        
+        .dashboard-container {
+            display: none;
+        }
+        
+        .dashboard-container.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .dashboard-header {
+            background: linear-gradient(135deg, var(--construction-color), #16a085);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .user-avatar {
+            width: 80px;
+            height: 80px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+        }
+        
+        .quick-stats {
+            display: flex;
+            gap: 20px;
+            margin-top: 15px;
+        }
+        
+        .stat-item {
+            background: rgba(255,255,255,0.1);
+            padding: 10px 20px;
+            border-radius: 10px;
+        }
+        
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .menu-category {
+            background: var(--bg-light);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .category-header {
+            background: var(--bg-dark);
+            color: white;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .category-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+        
+        .menu-links {
+            padding: 20px;
+        }
+        
+        .menu-link {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            margin-bottom: 10px;
+            background: white;
+            border-radius: 10px;
+            text-decoration: none;
+            color: var(--bg-dark);
+            transition: all 0.3s ease;
+            border-left: 4px solid transparent;
+        }
+        
+        .menu-link:hover {
+            transform: translateX(5px);
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        
+        .menu-link i {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            color: white;
+        }
+        
+        .link-badge {
+            margin-left: auto;
+            background: #e74c3c;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 0.8rem;
+        }
+        
+        .recent-activity {
+            background: var(--bg-light);
+            padding: 25px;
+            border-radius: 15px;
+            margin-top: 30px;
+        }
+        
+        .activity-list {
+            margin-top: 15px;
+        }
+        
+        .activity-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            background: white;
+            border-radius: 10px;
+            margin-bottom: 10px;
+        }
+        
+        .activity-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+            color: #5d6d7e;
+        }
+        
+        .quick-access {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .access-btn {
+            padding: 10px 20px;
+            background: var(--construction-color);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+        
+        .access-btn:hover {
+            background: #16a085;
+            transform: translateY(-2px);
+        }
+        
+        @media (max-width: 992px) {
+            .menu-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+            
+            .dashboard-header {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+            
+            .quick-stats {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .user-buttons {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-building"></i>
+                </div>
+                <div>
+                    <h1>MoMoBoUkAmI</h1>
+                    <p class="tagline">Plateforme de Gestion Construction Intelligente</p>
+                </div>
+            </div>
+        </header>
+        
+        <div class="user-selector">
+            <h3><i class="fas fa-user-tag"></i> Sélectionnez votre profil</h3>
+            <p>Choisissez votre type d'utilisateur pour accéder aux fonctionnalités adaptées</p>
+            
+            <div class="user-buttons">
+                <button class="user-btn admin" onclick="showDashboard('admin')">
+                    <i class="fas fa-crown"></i> Administrateur
+                </button>
+                <button class="user-btn client" onclick="showDashboard('client')">
+                    <i class="fas fa-user"></i> Client Particulier
+                </button>
+                <button class="user-btn entreprise" onclick="showDashboard('entreprise')">
+                    <i class="fas fa-building"></i> Entreprise
+                </button>
+                <button class="user-btn finance" onclick="showDashboard('finance')">
+                    <i class="fas fa-chart-line"></i> Service Finance
+                </button>
+                <button class="user-btn construction" onclick="showDashboard('construction')">
+                    <i class="fas fa-hard-hat"></i> Chef de Chantier
+                </button>
+                <button class="user-btn paiement" onclick="showDashboard('paiement')">
+                    <i class="fas fa-credit-card"></i> Service Paiement
+                </button>
+                <button class="user-btn suivi" onclick="showDashboard('suivi')">
+                    <i class="fas fa-search-dollar"></i> Suivi Loyer
+                </button>
+                <button class="user-btn loyer" onclick="showDashboard('loyer')">
+                    <i class="fas fa-home"></i> Propriétaire
+                </button>
+            </div>
+        </div>
+        
+        <!-- Dashboard Administrateur -->
+        <div id="admin-dashboard" class="dashboard-container">
+            <div class="dashboard-header">
+                <div class="user-info">
+                    <div class="user-avatar">
+                        <i class="fas fa-crown"></i>
+                    </div>
+                    <div>
+                        <h2>Administrateur Système</h2>
+                        <p>Accès complet à toutes les fonctionnalités</p>
+                    </div>
+                </div>
+                <div class="quick-stats">
+                    <div class="stat-item">Utilisateurs: 245</div>
+                    <div class="stat-item">Projets: 89</div>
+                    <div class="stat-item">Transactions: 1.2M€</div>
+                </div>
+            </div>
+            
+            <div class="menu-grid">
+                <!-- Gestion Utilisateurs -->
+                <div class="menu-category">
+                    <div class="category-header">
+                        <div class="category-icon">
+                            <i class="fas fa-users-cog"></i>
+                        </div>
+                        <h3>Gestion Utilisateurs</h3>
+                    </div>
+                    <div class="menu-links">
+                        <a href="gestion-utilisateurs" class="menu-link">
+                            <i class="fas fa-user-plus" style="background: var(--admin-color);"></i>
+                            Créer un utilisateur
+                        </a>
+                        <a href="liste-utilisateurs" class="menu-link">
+                            <i class="fas fa-list" style="background: var(--admin-color);"></i>
+                            Liste des utilisateurs
+                        </a>
+                        <a href="permissions" class="menu-link">
+                            <i class="fas fa-user-lock" style="background: var(--admin-color);"></i>
+                            Gestion des permissions
+                        </a>
+                        <a href="roles" class="menu-link">
+                            <i class="fas fa-user-tag" style="background: var(--admin-color);"></i>
+                            Rôles et accès
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Suivi Projets -->
+                <div class="menu-category">
+                    <div class="category-header">
+                        <div class="category-icon">
+                            <i class="fas fa-project-diagram"></i>
+                        </div>
+                        <h3>Suivi Projets</h3>
+                    </div>
+                    <div class="menu-links">
+                        <a href="projets-actifs" class="menu-link">
+                            <i class="fas fa-hard-hat" style="background: var(--construction-color);"></i>
+                            Projets en cours
+                        </a>
+                        <a href="suivi-avancement" class="menu-link">
+                            <i class="fas fa-chart-line" style="background: var(--construction-color);"></i>
+                            Avancement projets
+                        </a>
+                        <a href="rapports-projets" class="menu-link">
+                            <i class="fas fa-file-contract" style="background: var(--construction-color);"></i>
+                            Rapports détaillés
+                        </a>
+                        <a href="alertes-projets" class="menu-link">
+                            <i class="fas fa-exclamation-triangle" style="background: #e74c3c;"></i>
+                            Alertes projets
+                            <span class="link-badge">3</span>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Finances -->
+                <div class="menu-category">
+                    <div class="category-header">
+                        <div class="category-icon">
+                            <i class="fas fa-money-bill-wave"></i>
+                        </div>
+                        <h3>Gestion Financière</h3>
+                    </div>
+                    <div class="menu-links">
+                        <a href="tableau-bord-financier" class="menu-link">
+                            <i class="fas fa-chart-pie" style="background: var(--finance-color);"></i>
+                            Tableau de bord
+                        </a>
+                        <a href="transactions" class="menu-link">
+                            <i class="fas fa-exchange-alt" style="background: var(--finance-color);"></i>
+                            Toutes les transactions
+                        </a>
+                        <a href="rapports-financiers" class="menu-link">
+                            <i class="fas fa-file-invoice-dollar" style="background: var(--finance-color);"></i>
+                            Rapports financiers
+                        </a>
+                        <a href="audit-financier" class="menu-link">
+                            <i class="fas fa-search-dollar" style="background: var(--finance-color);"></i>
+                            Audit financier
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Système -->
+                <div class="menu-category">
+                    <div class="category-header">
+                        <div class="category-icon">
+                            <i class="fas fa-cogs"></i>
+                        </div>
+                        <h3>Configuration Système</h3>
+                    </div>
+                    <div class="menu-links">
+                        <a href="parametres-systeme" class="menu-link">
+                            <i class="fas fa-sliders-h" style="background: #34495e;"></i>
+                            Paramètres système
+                        </a>
+                        <a href="logs-systeme" class="menu-link">
+                            <i class="fas fa-clipboard-list" style="background: #34495e;"></i>
+                            Logs système
+                        </a>
+                        <a href="sauvegarde" class="menu-link">
+                            <i class="fas fa-database" style="background: #34495e;"></i>
+                            Sauvegarde données
+                        </a>
+                        <a href="securite" class="menu-link">
+                            <i class="fas fa-shield-alt" style="background: #34495e;"></i>
+                            Sécurité système
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Dashboard Client -->
+        <div id="client-dashboard" class="dashboard-container">
+            <div class="dashboard-header">
+                <div class="user-info">
+                    <div class="user-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div>
+                        <h2>Client Particulier</h2>
+                        <p>Gestion de vos projets de construction</p>
+                    </div>
+                </div>
+                <div class="quick-stats">
+                    <div class="stat-item">Projets: 2</div>
+                    <div class="stat-item">Budget: 450K€</div>
+                    <div class="stat-item">Délai: 8 mois</div>
+                </div>
+            </div>
+            
+            <div class="menu-grid">
+                <!-- Mes Projets -->
+                <div class="menu-category">
+                    <div class="category-header">
+                        <div class="category-icon">
+                            <i class="fas fa-home"></i>
+                        </div>
+                        <h3>Mes Projets</h3>
+                    </div>
+                    <div class="menu-links">
+                        <a href="projetvue" class="menu-link">
+                            <i class="fas fa-eye" style="background: var(--client-color);"></i>
+                            Voir mes projets
+                        </a>
+                        <a href="nouveau-projet" class="menu-link">
+                            <i class="fas fa-plus-circle" style="background: var(--client-color);"></i>
+                            Nouveau projet
+                        </a>
+                        <a href="suivi-projet" class="menu-link">
+                            <i class="fas fa-chart-line" style="background: var(--client-color);"></i>
+                            Suivi avancement
+                        </a>
+                        <a href="documents-projet" class="menu-link">
+                            <i class="fas fa-folder" style="background: var(--client-color);"></i>
+                            Documents projet
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Finances Client -->
+                <div class="menu-category">
+                    <div class="category-header">
+                        <div class="category-icon">
+                            <i class="fas fa-wallet"></i>
+                        </div>
+                        <h3>Mes Finances</h3>
+                    </div>
+                    <div class="menu-links">
+                        <a href="paiements-client" class="menu-link">
+                            <i class="fas fa-credit-card" style="background: var(--paiement-color);"></i>
+                            Mes paiements
+                        </a>
+                        <a href="factures" class="menu-link">
+                            <i class="fas fa-file-invoice" style="background: var(--paiement-color);"></i>
+                            Factures et devis
+                        </a>
+                        <a href="budget-projet" class="menu-link">
+                            <i class="fas fa-calculator" style="background: var(--paiement-color);"></i>
+                            Budget projet
+                        </a>
+                        <a href="historique-paiements" class="menu-link">
+                            <i class="fas fa-history" style="background: var(--paiement-color);"></i>
+                            Historique paiements
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Communication -->
+                <div class="menu-category">
+                    <div class="category-header">
+                        <div class="category-icon">
+                            <i class="fas fa-comments"></i>
+                        </div>
+                        <h3>Communication</h3>
+                    </div>
+                    <div class="menu-links">
+                        <a href="messagerie" class="menu-link">
+                            <i class="fas fa-envelope" style="background: #3498db;"></i>
+                            Messagerie
+                            <span class="link-badge">5</span>
+                        </a>
+                        <a href="contact-entreprise" class="menu-link">
+                            <i class="fas fa-building" style="background: #3498db;"></i>
+                            Contact entreprise
+                        </a>
+                        <a href="rendez-vous" class="menu-link">
+                            <i class="fas fa-calendar-alt" style="background: #3498db;"></i>
+                            Rendez-vous
+                        </a>
+                        <a href="reclamations" class="menu-link">
+                            <i class="fas fa-exclamation-circle" style="background: #3498db;"></i>
+                            Réclamations
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Documents -->
+                <div class="menu-category">
+                    <div class="category-header">
+                        <div class="category-icon">
+                            <i class="fas fa-file-alt"></i>
+                        </div>
+                        <h3>Mes Documents</h3>
+                    </div>
+                    <div class="menu-links">
+                        <a href="contrats" class="menu-link">
+                            <i class="fas fa-file-contract" style="background: #95a5a6;"></i>
+                            Contrats
+                        </a>
+                        <a href="permis-construire" class="menu-link">
+                            <i class="fas fa-file-signature" style="background: #95a5a6;"></i>
+                            Permis de construire
+                        </a>
+                        <a href="plans" class="menu-link">
+                            <i class="fas fa-drafting-compass" style="background: #95a5a6;"></i>
+                            Plans architecturaux
+                        </a>
+                        <a href="garanties" class="menu-link">
+                            <i class="fas fa-shield-alt" style="background: #95a5a6;"></i>
+                            Garanties décennales
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Dashboard Entreprise -->
+        <div id="entreprise-dashboard" class="dashboard-container">
+            <div class="dashboard-header">
+                <div class="user-info">
+                    <div class="user-avatar">
+                        <i class="fas fa-building"></i>
+                    </div>
+                    <div>
+                        <h2>Entreprise de Construction</h2>
+                        <p>Gestion des chantiers et équipes</p>
+                    </div>
+                </div>
+                <div class="quick-stats">
+                    <div class="stat-item">Chantiers: 12</div>
+                    <div class="stat-item">Employés: 45</div>
+                    <div class="stat-item">CA: 3.2M€</div>
+                </div>
+            </div>
+            
+            <div class="menu-grid">
+                <!-- Gestion Chantiers -->
+                <div class="menu-category">
+                    <div class="category-header">
+                        <div class="category-icon">
+                            <i class="fas fa-hard-hat"></i>
+                        </div>
+                        <h3>Gestion Chantiers</h3>
+                    </div>
+                    <div class="menu-links">
+                        <a href="chantiers-actifs" class="menu-link">
+                            <i class="fas fa-tools" style="background: var(--entreprise-color);"></i>
+                            Chantiers en cours
+                        </a>
+                        <a href="planning-chantiers" class="menu-link">
+                            <i class="fas fa-calendar-alt" style="background: var(--entreprise-color);"></i>
+                            Planning chantiers
+                        </a>
+                        <a href="ressources-chantier" class="menu-link">
+                            <i class="fas fa-truck-loading" style="background: var(--entreprise-color);"></i>
+                            Ressources matérielles
+                        </a>
+                        <a href="rapports-chantiers" class="menu-link">
+                            <i class="fas fa-clipboard-check" style="background: var(--entreprise-color);"></i>
+                            Rapports journaliers
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Gestion Employés -->
+                <div class="menu-category">
+                    <div class="category-header">
+                        <div class="category-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h3>Gestion Employés</h3>
+                    </div>
+                    <div class="menu-links">
+                        <a href="liste-employes" class="menu-link">
+                            <i class="fas fa-user-friends" style="background: #3498db;"></i>
+                            Liste des employés
+                        </a>
+                        <a href="pointage" class="menu-link">
+                            <i class="fas fa-fingerprint" style="background: #3498db;"></i>
+                            Pointage chantier
+                        </a>
+                        <a href="paie-employes" class="menu-link">
+                            <i class="fas fa-money-check-alt" style="background: #3498db;"></i>
+                            Gestion de paie
+                        </a>
+                        <a href="formations" class="menu-link">
+                            <i class="fas fa-graduation-cap" style="background: #3498db;"></i>
+                            Formations sécurité
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Facturation -->
+                <div class="menu-category">
+                    <div class="category-header">
+                        <div class="category-icon">
+                            <i class="fas fa-file-invoice-dollar"></i>
+                        </div>
+                        <h3>Facturation & Devis</h3>
+                    </div>
+                    <div class="menu-links">
+                        <a href="creer-devis" class="menu-link">
+                            <i class="fas fa-edit" style="background: var(--finance-color);"></i>
+                            Créer un devis
+                        </a>
+                        <a href="factures-entreprise" class="menu-link">
+                            <i class="fas fa-file-invoice" style="background: var(--finance-color);"></i>
+                            Factures clients
+                        </a>
+                        <a href="relances" class="menu-link">
+                            <i class="fas fa-bell" style="background: var(--finance-color);"></i>
+                            Relances factures
+                            <span class="link-badge">8</span>
+                        </a>
+                        <a href="tresorerie" class="menu-link">
+                            <i class="fas fa-chart-bar" style="background: var(--finance-color);"></i>
+                            Trésorerie
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Fournisseurs -->
+                <div class="menu-category">
+                    <div class="category-header">
+                        <div class="category-icon">
+                            <i class="fas fa-truck"></i>
+                        </div>
+                        <h3>Fournisseurs & Stocks</h3>
+                    </div>
+                    <div class="menu-links">
+                        <a href="liste-fournisseurs" class="menu-link">
+                            <i class="fas fa-warehouse" style="background: #e67e22;"></i>
+                            Fournisseurs
+                        </a>
+                        <a href="commandes" class="menu-link">
+                            <i class="fas fa-shopping-cart" style="background: #e67e22;"></i>
+                            Commandes matériaux
+                        </a>
+                        <a href="inventaire" class="menu-link">
+                            <i class="fas fa-boxes" style="background: #e67e22;"></i>
+                            Inventaire stock
+                        </a>
+                        <a href="bons-livraison" class="menu-link">
+                            <i class="fas fa-clipboard-list" style="background: #e67e22;"></i>
+                            Bons de livraison
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Dashboard Finance -->
+        <div id="finance-dashboard" class="dashboard-container">
+            <div class="dashboard-header">
+                <div class="user-info">
+                    <div class="user-avatar">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div>
+                        <h2>Service Financier</h2>
+                        <p>Gestion des flux financiers et comptabilité</p>
+                    </div>
+                </div>
+                <div class="quick-stats">
+                    <div class="stat-item">Encaissements: 850K€</div>
+                    <div class="stat-item">Décaissements: 720K€</div>
+                    <div class="stat-item">Solde: 130K€</div>
+                </div>
+            </div>
+            
+            <div class="menu-grid">
+                <!-- Comptabilité -->
+                <div class="menu-category">
+                    <div class="category-header">
+                        <div class="category-icon">
+                            <i class="fas fa-balance-scale"></i>
+                        </div>
+                        <h3>Comptabilité</h3>
+                    </div>
+                    <div class="menu-links">
+                        <a href="grand-livre" class="menu-link">
+                            <i class="fas fa-book" style="background: var(--finance-color);"></i>
+                            Grand livre
+                        </a>
+                        <a href="comptes-clients" class="menu-link">
+                            <i class="fas fa-user-tie" style="background: var(--finance-color);"></i>
+                            Comptes clients
+                        </a>
+                        <a href="comptes-fournisseurs" class="menu-link">
+                            <i class="fas fa-truck" style="background: var(--finance-color);"></i>
+                            Comptes fournisseurs
+                        </a>
+                        <a href="balance" class="menu-link">
+                            <i class="fas fa-balance-scale-right" style="background: var(--finance-color);"></i>
+                            Balance comptable
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Trésorerie -->
+                <div class="menu-category">
+                    <div class="category-header">
+                        <div class="category-icon">
+                            <i class="fas fa-money-check-alt"></i>
+                        </div>
+                        <h3>Trésorerie</h3>
+                    </div>
+                    <div class="menu-links">
+                        <a href="flux-tresorerie" class="menu-link">
+                            <i class="fas fa-exchange-alt" style="background: #27ae60;"></i>
+                            Flux de trésorerie
+                        </a>
+                        <a href="previsions-caisse" class="menu-link">
+                            <i class="fas fa-chart-line" style="background: #27ae60;"></i>
+                            Prévisions caisse
+                        </a>
+                        <a href="reconciliation" class="menu-link">
+                            <i class="fas fa-check-double" style="background: #27ae60;"></i>
+                            Réconciliation bancaire
+                        </a>
+                        <a href="alertes-tresorerie" class="menu-link">
+                            <i class="fas fa-exclamation-circle" style="background: #e74c3c;"></i>
+                            Alertes trésorerie
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Paiements -->
+                <div class="menu-category">
+                    <div class="category-header">
+                        <div class="category-icon">
+                            <i class="fas fa-credit-card"></i>
+                        </div>
+                        <h3>Gestion Paiements</h3>
+                    </div>
+                    <div class="menu-links">
+                        <a href="paiements-fournisseurs" class="menu-link">
+                            <i class="fas fa-money-bill-wave" style="background: var(--paiement-color);"></i>
+                            Paiements fournisseurs
+                        </a>
+                        <a href="encaissements-clients" class="menu-link">
+                            <i class="fas fa-cash-register" style="background: var(--paiement-color);"></i>
+                            Encaissements clients
+                        </a>
+                        <a href="virements" class="menu-link">
+                            <i class="fas fa-university" style="background: var(--paiement-color);"></i>
+                            Virements bancaires
+                        </a>
+                        <a href="retards-paiement" class="menu-link">
+                            <i class="fas fa-clock" style="background: #e74c3c;"></i>
+                            Retards de paiement
+                            <span class="link-badge">12</span>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Rapports -->
+                <div class="menu-category">
+                    <div class="category-header">
+                        <div class="category-icon">
+                            <i class="fas fa-chart-pie"></i>
+                        </div>
+                        <h3>Rapports Financiers</h3>
+                    </div>
+                    <div class="menu-links">
+                        <a href="bilan" class="menu-link">
+                            <i class="fas fa-file-contract" style="background: #34495e;"></i>
+                            Bilan comptable
+                        </a>
+                        <a href="resultat" class="menu-link">
+                            <i class="fas fa-chart-bar" style="background: #34495e;"></i>
+                            Compte de résultat
+                        </a>
+                        <a href="tableau-bord-financier" class="menu-link">
+                            <i class="fas fa-tachometer-alt" style="background: #34495e;"></i>
+                            Tableau de bord
+                        </a>
+                        <a href="rapport-tva" class="menu-link">
+                            <i class="fas fa-percentage" style="background: #34495e;"></i>
+                            Déclaration TVA
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Dashboard Construction (Chef de chantier) -->
+        <div id="construction-dashboard" class="dashboard-container">
+            <div class="dashboard-header">
+                <div class="user-info">
+                    <div class="user-avatar">
+                        <i class="fas fa-hard-hat"></i>
+                    </div>
+                    <div>
+                        <h2>Chef de Chantier</h2>
+                        <p>Gestion opérationnelle des chantiers</p>
+                    </div>
+                </div>
+                <div class="quick-stats">
+                    <div class="stat-item">Chantiers: 3</div>
+                    <div class="stat-item">Équipe: 18 pers</div>
+                    <div class="stat-item">Avancement: 65%</div>
+                </div>
+            </div>
+            
+            <div class="menu-grid">
+                <!-- Chantiers -->
+                <div class="menu-category">
+                    <div class="category-header">
+                        <div class="category-icon">
+                            <i class="fas fa-tools"></i>
+                        </div>
+                        <h3>Mes Chantiers</h3>
+                    </div>
+                    <div class="menu-links">
+                        <a href="chantiers-assignes" class="menu-link">
+                            <i class="fas fa-hard-hat" style="background: var(--construction-color);"></i>
+                            Chantiers assignés
+                        </a>
+                        <a href="planning-journalier" class="menu-link">
+                            <i class="fas fa-calendar-day" style="background: var(--construction-color);"></i>
+                            Planning journalier
+                        </a>
+                        <a href="suivi-travaux" class="menu-link">
+                            <i class="fas fa-chart-line" style="background: var(--construction-color);"></i>
+                            Suivi des travaux
+                        </a>
+                        <a href="rapport-quotidien" class="menu-link">
+                            <i class="fas fa-clipboard-list" style="background: var(--construction-color);"></i>
+                            Rapport quotidien
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Équipe -->
+                <div class="menu-category">
+                    <div class="category-header">
+                        <div class="category-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h3>Gestion Équipe</h3>
+                    </div>
+                    <div class="menu-links">
+                        <a href="mon-equipe" class="menu-link">
+                            <i class="fas fa-user-friends" style="background: #3498db;"></i>
+                            Mon équipe
+                        </a>
+                        <a href="pointage-equipe" class="menu-link">
+                            <i class="fas fa-fingerprint" style="background: #3498db;"></i>
+                            Pointage équipe
+                        </a>
+                        <a href="taches-equipe" class="menu-link">
+                            <i class="fas fa-tasks" style="background: #3498db;"></i>
+                            Attribution tâches
+                        </a>
+                        <a href="formation-securite" class="menu-link">
+                            <i class="fas fa-shield-alt" style="background: #3498db;"></i>
+                            Sécurité chantier
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Matériel -->
+                <div class="menu-category">
+                    <div class="category-header">
+                        <div class="category-icon">
+                            <i class="fas fa-truck-loading"></i>
+                        </div>
+                        <h3>Matériel & Outillage</h3>
+                    </div>
+                    <div class="menu-links">
+                        <a href="inventaire-materiel" class="menu-link">
+                            <i class="fas fa-boxes" style="background: #e67e22;"></i>
+                            Inventaire matériel
+                        </a>
+                        <a href="demande-materiel" class="menu-link">
+                            <i class="fas fa-clipboard-check" style="background: #e67e22;"></i>
+                            Demande matériel
+                        </a>
+                        <a href="maintenance" class="menu-link">
+                            <i class="fas fa-wrench" style="background: #e67e22;"></i>
+                            Maintenance équipements
+                        </a>
+                        <a href="retour-materiel" class="menu-link">
+                            <i class="fas fa-undo" style="background: #e67e22;"></i>
+                            Retour matériel
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Sécurité -->
+                <div class="menu-category">
+                    <div class="category-header">
+                        <div class="category-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h3>Sécurité Chantier</h3>
+                    </div>
+                    <div class="menu-links">
+                        <a href="checklist-securite" class="menu-link">
+                            <i class="fas fa-clipboard-check" style="background: #e74c3c;"></i>
+                            Checklist sécurité
+                        </a>
+                        <a href="incidents" class="menu-link">
+                            <i class="fas fa-exclamation-triangle" style="background: #e74c3c;"></i>
+                            Déclaration incidents
+                        </a>
+                        <a href="epi" class="menu-link">
+                            <i class="fas fa-hard-hat" style="background: #e74c3c;"></i>
+                            Gestion EPI
+                        </a>
+                        <a href="audit-securite" class="menu-link">
+                            <i class="fas fa-search" style="background: #e74c3c;"></i>
+                            Audit sécurité
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Dashboard Paiement -->
+        <div id="paiement-dashboard" class="dashboard-container">
+            <div class="dashboard-header">
+                <div class="user-info">
+                    <div class="user-avatar">
+                        <i class="fas fa-credit-card"></i>
+                    </div>
+                    <div>
+                        <h2>Service Paiement</h2>
+                        <p>Traitement et suivi des transactions</p>
+                    </div>
+                </div>
+                <div class="quick-stats">
+                    <div class="stat-item">Transactions: 245</div>
+                    <div class="stat-item">Montant: 1.8M€</div>
+                    <div class="stat-item">En attente: 12</div>
+                </div>
+            </div>
+            
+            <div class="menu-grid">
+                <!-- Transactions -->
+                <div class="menu-category">
+                    <div class="category-header">
+                        <div class="category-icon">
+                            <i class="fas fa-exchange-alt"></i>
+                        </div>
+                        <h3>Transactions</h3>
+                    </div>
+                    <div class="menu-links">
+                        <a href="nouvelle-transaction" class="menu-link">
+                            <i class="fas fa-plus-circle" style="background: var(--paiement-color);"></i>
+                            Nouvelle transaction
+                        </a>
+                        <a href="transactions-en-cours" class="menu-link">
+                            <i class="fas fa-spinner" style="background: var(--paiement-color);"></i>
+                            Transactions en cours
+                        </a>
+                        <a href="transactions-validees" class="menu-link">
+                            <i class="fas fa-check-circle" style="background: var(--paiement-color);"></i>
+                            Transactions validées
+                        </a>
+                        <a href="transactions-rejetees" class="menu-link">
+                            <i class="fas fa-times-circle" style="background: #e74c3c;"></i>
+                            Transactions rejetées
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Vérification -->
+                <div class="menu-category">
+                    <div class="category-header">
+                        <div class="category-icon">
+                            <i class="fas fa-search-dollar"></i>
+                        </div>
+                        <h3>Vérification Paiements</h3>
+                    </div>
+                    <div class="menu-links">
+                        <a href="verification-paiements" class="menu-link">
+                            <i class="fas fa-search" style="background: var(--finance-color);"></i>
+                            Vérifier paiements
+                        </a>
+                        <a href="fraude-detection" class="menu-link">
+                            <i class="fas fa-user-secret" style="background: var(--finance-color);"></i>
+                            Détection fraude
+                        </a>
+                        <a href="compliance" class="menu-link">
+                            <i class="fas fa-gavel" style="background: var(--finance-color);"></i>
+                            Compliance AML
+                        </a>
+                        <a href="alertes-suspicion" class="menu-link">
+                            <i class="fas fa-bell" style="background: #e74c3c;"></i>
+                            Alertes suspicion
+                            <span class="link-badge">3</span>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Moyens Paiement -->
+                <div class="menu-category">
+                    <div class="category-header">
+                        <div class="category-icon">
+                            <i class="fas fa-money-check-alt"></i>
+                        </div>
+                        <h3>Moyens de Paiement</h3>
+                    </div>
+                    <div class="menu-links">
+                        <a href="virements-bancaires" class="menu-link">
+                            <i class="fas fa-university" style="background: #3498db;"></i>
+                            Virements bancaires
+                        </a>
+                        <a href="paiements-carte" class="menu-link">
+                            <i class="fas fa-credit-card" style="background: #3498db;"></i>
+                            Paiements carte
+                        </a>
+                        <a href="paiements-mobile" class="menu-link">
+                            <i class="fas fa-mobile-alt" style="background: #3498db;"></i>
+                            Paiements mobile
+                        </a>
+                        <a href="especes" class="menu-link">
+                            <i class="fas fa-money-bill-wave" style="background: #3498db;"></i>
+                            Gestion espèces
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Rapports Paiement -->
+                <div class="menu-category">
+                    <div class="category-header">
+                        <div class="category-icon">
+                            <i class="fas fa-chart-bar"></i>
+                        </div>
+                        <h3>Rapports Paiements</h3>
+                    </div>
+                    <div class="menu-links">
+                        <a href="journal-paiements" class="menu-link">
+                            <i class="fas fa-book" style="background: #34495e;"></i>
+                            Journal des paiements
+                        </a>
+                        <a href="reconciliation-bancaire" class="menu-link">
+                            <i class="fas fa-check-double" style="background: #34495e;"></i>
+                            Réconciliation
+                        </a>
+                        <a href="statistiques-paiements" class="menu-link">
+                            <i class="fas fa-chart-pie" style="background: #34495e;"></i>
+                            Statistiques paiements
+                        </a>
+                        <a href="rapport-fraude" class="menu-link">
+                            <i class="fas fa-file-alt" style="background: #34495e;"></i>
+                            Rapport fraude
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Dashboard Suivi Loyer -->
+        <div id="suivi-dashboard" class="dashboard-container">
+            <div class="dashboard-header">
+                <div class="user-info">
+                    <div class="user-avatar">
+                        <i class="fas fa-search-dollar"></i>
+                    </div>
+                    <div>
+                        <h2>Service Suivi Loyer</h2>
+                        <p>Gestion et recouvrement des loyers</p>
+                    </div>
+                </div>
+                <div class="quick-stats">
+                    <div class="stat-item">Locataires: 156</div>
+                    <div class="stat-item">Retards: 8</div>
+                    <div class="stat-item">Taux recouvrement: 94%</div>
+                </div>
+            </div>
+            
+            <div class="menu-grid">
+                <!-- Locataires -->
+                <div class="menu-category">
+                    <div class="category-header">
+                        <div class="category-icon">
+                            <i class="fas fa-user-friends"></i>
+                        </div>
+                        <h3>Gestion Locataires</h3>
+                    </div>
+                    <div class="menu-links">
+                        <a href="liste-locataires" class="menu-link">
+                            <i class="fas fa-list" style="background: var(--suivi-color);"></i>
+                            Liste locataires
+                        </a>
+                        <a href="nouveau-locataire" class="menu-link">
+                            <i class="fas fa-user-plus" style="background: var(--suivi-color);"></i>
+                            Nouveau locataire
+                        </a>
+                        <a href="dossiers-locataires" class="menu-link">
+                            <i class="fas fa-folder" style="background: var(--suivi-color);"></i>
+                            Dossiers locataires
+                        </a>
+                        <a href="historique-locataire" class="menu-link">
+                            <i class="fas fa-history" style="background: var(--suivi-color);"></i>
+                            Historique locataire
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Paiements Loyer -->
+                <div class="menu-category">
+                    <div class="category-header">
+                        <div class="category-icon">
+                            <i class="fas fa-money-bill-wave"></i>
+                        </div>
+                        <h3>Paiements Loyer</h3>
+                    </div>
+                    <div class="menu-links">
+                        <a href="encaissements-loyer" class="menu-link">
+                            <i class="fas fa-cash-register" style="background: var(--paiement-color);"></i>
+                            Encaissements loyer
+                        </a>
+                        <a href="loyers-impayes" class="menu-link">
+                            <i class="fas fa-exclamation-triangle" style="background: #e74c3c;"></i>
+                            Loyers impayés
+                            <span class="link-badge">8</span>
+                        </a>
+                        <a href="relances-loyer" class="menu-link">
+                            <i class="fas fa-bell" style="background: var(--paiement-color);"></i>
+                            Relances automatiques
+                        </a>
+                        <a href="quittances" class="menu-link">
+                            <i class="fas fa-file-invoice" style="background: var(--paiement-color);"></i>
+                            Édition quittances
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Recouvrement -->
+                <div class="menu-category">
+                    <div class="category-header">
+                        <div class="category-icon">
+                            <i class="fas fa-gavel"></i>
+                        </div>
+                        <h3>Recouvrement</h3>
+                    </div>
+                    <div class="menu-links">
+                        <a href="dossiers-recouvrement" class="menu-link">
+                            <i class="fas fa-folder-open" style="background: #e67e22;"></i>
+                            Dossiers recouvrement
+                        </a>
+                        <a href="mise-en-demeure" class="menu-link">
+                            <i class="fas fa-envelope-open-text" style="background: #e67e22;"></i>
+                            Mise en demeure
+                        </a>
+                        <a href="procedure-judiciaire" class="menu-link">
+                            <i class="fas fa-balance-scale" style="background: #e67e22;"></i>
+                            Procédure judiciaire
+                        </a>
+                        <a href="huissiers" class="menu-link">
+                            <i class="fas fa-user-tie" style="background: #e67e22;"></i>
+                            Contacts huissiers
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Rapports Loyer -->
+                <div class="menu-category">
+                    <div class="category-header">
+                        <div class="category-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h3>Rapports & Statistiques</h3>
+                    </div>
+                    <div class="menu-links">
+                        <a href="tableau-bord-loyer" class="menu-link">
+                            <i class="fas fa-tachometer-alt" style="background: #34495e;"></i>
+                            Tableau de bord
+                        </a>
+                        <a href="statistiques-recouvrement" class="menu-link">
+                            <i class="fas fa-chart-pie" style="background: #34495e;"></i>
+                            Statistiques recouvrement
+                        </a>
+                        <a href="rapport-impayes" class="menu-link">
+                            <i class="fas fa-file-alt" style="background: #34495e;"></i>
+                            Rapport impayés
+                        </a>
+                        <a href="previsions-loyer" class="menu-link">
+                            <i class="fas fa-chart-line" style="background: #34495e;"></i>
+                            Prévisions loyer
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Dashboard Propriétaire -->
+        <div id="loyer-dashboard" class="dashboard-container">
+            <div class="dashboard-header">
+                <div class="user-info">
+                    <div class="user-avatar">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <div>
+                        <h2>Propriétaire Immobilier</h2>
+                        <p>Gestion de mon patrimoine immobilier</p>
+                    </div>
+                </div>
+                <div class="quick-stats">
+                    <div class="stat-item">Biens: 5</div>
+                    <div class="stat-item">Locataires: 8</div>
+                    <div class="stat-item">Revenus: 4.2K€/mois</div>
+                </div>
+            </div>
+            
+            <div class="menu-grid">
+                <!-- Mes Biens -->
+                <div class="menu-category">
+                    <div class="category-header">
+                        <div class="category-icon">
+                            <i class="fas fa-building"></i>
+                        </div>
+                        <h3>Mes Biens Immobiliers</h3>
+                    </div>
+                    <div class="menu-links">
+                        <a href="liste-biens" class="menu-link">
+                            <i class="fas fa-list" style="background: var(--loyer-color);"></i>
+                            Liste de mes biens
+                        </a>
+                        <a href="ajouter-bien" class="menu-link">
+                            <i class="fas fa-plus-circle" style="background: var(--loyer-color);"></i>
+                            Ajouter un bien
+                        </a>
+                        <a href="etat-biens" class="menu-link">
+                            <i class="fas fa-clipboard-check" style="background: var(--loyer-color);"></i>
+                            État des biens
+                        </a>
+                        <a href="photos-biens" class="menu-link">
+                            <i class="fas fa-images" style="background: var(--loyer-color);"></i>
+                            Photos des biens
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Gestion Locataires -->
+                <div class="menu-category">
+                    <div class="category-header">
+                        <div class="category-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h3>Mes Locataires</h3>
+                    </div>
+                    <div class="menu-links">
+                        <a href="mes-locataires" class="menu-link">
+                            <i class="fas fa-user-friends" style="background: var(--suivi-color);"></i>
+                            Mes locataires
+                        </a>
+                        <a href="contrats-location" class="menu-link">
+                            <i class="fas fa-file-contract" style="background: var(--suivi-color);"></i>
+                            Contrats de location
+                        </a>
+                        <a href="etat-loyers" class="menu-link">
+                            <i class="fas fa-money-check-alt" style="background: var(--suivi-color);"></i>
+                            État des loyers
+                        </a>
+                        <a href="communication-locataires" class="menu-link">
+                            <i class="fas fa-comments" style="background: var(--suivi-color);"></i>
+                            Communication
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Finances Propriétaire -->
+                <div class="menu-category">
+                    <div class="category-header">
+                        <div class="category-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h3>Mes Finances</h3>
+                    </div>
+                    <div class="menu-links">
+                        <a href="revenus-loyer" class="menu-link">
+                            <i class="fas fa-money-bill-wave" style="background: var(--finance-color);"></i>
+                            Revenus locatifs
+                        </a>
+                        <a href="depenses-biens" class="menu-link">
+                            <i class="fas fa-receipt" style="background: var(--finance-color);"></i>
+                            Dépenses biens
+                        </a>
+                        <a href="impots" class="menu-link">
+                            <i class="fas fa-calculator" style="background: var(--finance-color);"></i>
+                            Déclaration impôts
+                        </a>
+                        <a href="rentabilite" class="menu-link">
+                            <i class="fas fa-chart-bar" style="background: var(--finance-color);"></i>
+                            Rentabilité biens
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Maintenance -->
+                <div class="menu-category">
+                    <div class="category-header">
+                        <div class="category-icon">
+                            <i class="fas fa-tools"></i>
+                        </div>
+                        <h3>Maintenance & Travaux</h3>
+                    </div>
+                    <div class="menu-links">
+                        <a href="travaux-biens" class="menu-link">
+                            <i class="fas fa-hard-hat" style="background: var(--construction-color);"></i>
+                            Travaux sur biens
+                        </a>
+                        <a href="demande-intervention" class="menu-link">
+                            <i class="fas fa-wrench" style="background: var(--construction-color);"></i>
+                            Demande intervention
+                        </a>
+                        <a href="artisans" class="menu-link">
+                            <i class="fas fa-user-cog" style="background: var(--construction-color);"></i>
+                            Artisans de confiance
+                        </a>
+                        <a href="entretien-preventif" class="menu-link">
+                            <i class="fas fa-calendar-check" style="background: var(--construction-color);"></i>
+                            Entretien préventif
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Activité récente -->
+        <div class="recent-activity">
+            <h3><i class="fas fa-history"></i> Activité récente</h3>
+            <div class="activity-list">
+                <div class="activity-item">
+                    <div class="activity-icon" style="background: var(--construction-color);">
+                        <i class="fas fa-hard-hat"></i>
+                    </div>
+                    <div>
+                        <strong>Chantier Avenue Foch</strong>
+                        <p>Avancement à 65% - Inspection sécurité prévue demain</p>
+                        <small>Il y a 2 heures</small>
+                    </div>
+                </div>
+                <div class="activity-item">
+                    <div class="activity-icon" style="background: var(--paiement-color);">
+                        <i class="fas fa-credit-card"></i>
+                    </div>
+                    <div>
+                        <strong>Paiement reçu</strong>
+                        <p>Client Martin - Projet villa - Montant: 45 000€</p>
+                        <small>Il y a 4 heures</small>
+                    </div>
+                </div>
+                <div class="activity-item">
+                    <div class="activity-icon" style="background: var(--suivi-color);">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <div>
+                        <strong>Loyer en retard</strong>
+                        <p>Locataire Dupont - Appartement B - 1 200€</p>
+                        <small>Il y a 1 jour</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Accès rapide -->
+        <div class="quick-access">
+            <a href="accueil" class="access-btn">
+                <i class="fas fa-home"></i> Accueil
+            </a>
+            <a href="about" class="access-btn">
+                <i class="fas fa-info-circle"></i> À propos
+            </a>
+            <a href="properties" class="access-btn">
+                <i class="fas fa-building"></i> Biens
+            </a>
+            <a href="services" class="access-btn">
+                <i class="fas fa-concierge-bell"></i> Services
+            </a>
+            <a href="agents" class="access-btn">
+                <i class="fas fa-user-tie"></i> Agents
+            </a>
+            <a href="blog" class="access-btn">
+                <i class="fas fa-blog"></i> Blog
+            </a>
+            <a href="contact" class="access-btn">
+                <i class="fas fa-envelope"></i> Contact
+            </a>
+        </div>
+        
+        <footer>
+            <p>© 2025 MoMoBoUkAmI - Plateforme de Gestion Construction. Tous droits réservés.</p>
+            <p>Système de permissions backend intégré - Accès contrôlé par rôle</p>
+        </footer>
+    </div>
+
+    <script>
+        // Fonction pour afficher le dashboard correspondant
+        function showDashboard(userType) {
+            // Masquer tous les dashboards
+            const dashboards = document.querySelectorAll('.dashboard-container');
+            dashboards.forEach(dashboard => {
+                dashboard.classList.remove('active');
+            });
+            
+            // Afficher le dashboard sélectionné
+            const selectedDashboard = document.getElementById(`${userType}-dashboard`);
+            if (selectedDashboard) {
+                selectedDashboard.classList.add('active');
+            }
+            
+            // Mettre à jour les boutons actifs
+            const buttons = document.querySelectorAll('.user-btn');
+            buttons.forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.classList.contains(userType)) {
+                    btn.classList.add('active');
+                }
+            });
+            
+            // Sauvegarder la sélection
+            localStorage.setItem('selectedUserType', userType);
+        }
+        
+        // Charger la sélection précédente
+        window.addEventListener('load', function() {
+            const savedUserType = localStorage.getItem('selectedUserType') || 'admin';
+            showDashboard(savedUserType);
+        });
+        
+        // Simulation de permissions backend
+        const userPermissions = {
+            admin: [
+                'gestion-utilisateurs', 'liste-utilisateurs', 'permissions', 'roles',
+                'projets-actifs', 'suivi-avancement', 'rapports-projets', 'alertes-projets',
+                'tableau-bord-financier', 'transactions', 'rapports-financiers', 'audit-financier',
+                'parametres-systeme', 'logs-systeme', 'sauvegarde', 'securite'
+            ],
+            client: [
+                'projetvue', 'nouveau-projet', 'suivi-projet', 'documents-projet',
+                'paiements-client', 'factures', 'budget-projet', 'historique-paiements',
+                'messagerie', 'contact-entreprise', 'rendez-vous', 'reclamations',
+                'contrats', 'permis-construire', 'plans', 'garanties'
+            ],
+            entreprise: [
+                'chantiers-actifs', 'planning-chantiers', 'ressources-chantier', 'rapports-chantiers',
+                'liste-employes', 'pointage', 'paie-employes', 'formations',
+                'creer-devis', 'factures-entreprise', 'relances', 'tresorerie',
+                'liste-fournisseurs', 'commandes', 'inventaire', 'bons-livraison'
+            ],
+            finance: [
+                'grand-livre', 'comptes-clients', 'comptes-fournisseurs', 'balance',
+                'flux-tresorerie', 'previsions-caisse', 'reconciliation', 'alertes-tresorerie',
+                'paiements-fournisseurs', 'encaissements-clients', 'virements', 'retards-paiement',
+                'bilan', 'resultat', 'tableau-bord-financier', 'rapport-tva'
+            ],
+            construction: [
+                'chantiers-assignes', 'planning-journalier', 'suivi-travaux', 'rapport-quotidien',
+                'mon-equipe', 'pointage-equipe', 'taches-equipe', 'formation-securite',
+                'inventaire-materiel', 'demande-materiel', 'maintenance', 'retour-materiel',
+                'checklist-securite', 'incidents', 'epi', 'audit-securite'
+            ],
+            paiement: [
+                'nouvelle-transaction', 'transactions-en-cours', 'transactions-validees', 'transactions-rejetees',
+                'verification-paiements', 'fraude-detection', 'compliance', 'alertes-suspicion',
+                'virements-bancaires', 'paiements-carte', 'paiements-mobile', 'especes',
+                'journal-paiements', 'reconciliation-bancaire', 'statistiques-paiements', 'rapport-fraude'
+            ],
+            suivi: [
+                'liste-locataires', 'nouveau-locataire', 'dossiers-locataires', 'historique-locataire',
+                'encaissements-loyer', 'loyers-impayes', 'relances-loyer', 'quittances',
+                'dossiers-recouvrement', 'mise-en-demeure', 'procedure-judiciaire', 'huissiers',
+                'tableau-bord-loyer', 'statistiques-recouvrement', 'rapport-impayes', 'previsions-loyer'
+            ],
+            loyer: [
+                'liste-biens', 'ajouter-bien', 'etat-biens', 'photos-biens',
+                'mes-locataires', 'contrats-location', 'etat-loyers', 'communication-locataires',
+                'revenus-loyer', 'depenses-biens', 'impots', 'rentabilite',
+                'travaux-biens', 'demande-intervention', 'artisans', 'entretien-preventif'
+            ]
+        };
+        
+        // Fonction pour gérer les permissions
+        function checkPermission(userType, link) {
+            const permissions = userPermissions[userType] || [];
+            return permissions.includes(link);
+        }
+        
+        // Simulation de vérification de permissions sur les liens
+        document.querySelectorAll('.menu-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                const currentUser = localStorage.getItem('selectedUserType') || 'admin';
+                const linkHref = this.getAttribute('href');
+                
+                if (!checkPermission(currentUser, linkHref)) {
+                    e.preventDefault();
+                    alert('Accès refusé : Vous n\'avez pas la permission d\'accéder à cette fonctionnalité.');
+                }
+            });
+        });
+        
+        // Gestionnaire pour le bouton Get Started
+        document.querySelector('.btn-getstarted')?.addEventListener('click', function(e) {
+            const currentUser = localStorage.getItem('selectedUserType') || 'admin';
+            alert(`Redirection vers le tableau de bord ${currentUser}...`);
+            // Redirection réelle serait gérée par le backend
+        });
+    </script>
+</body>
+</html>

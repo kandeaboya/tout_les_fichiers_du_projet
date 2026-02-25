@@ -1,0 +1,1276 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MoMoBoUkAmI - Espace Client</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --client-location-color: #3498db;
+            --client-construction-color: #2ecc71;
+            --accent-color: #e74c3c;
+            --bg-light: #f8f9fa;
+            --bg-dark: #2c3e50;
+            --text-light: #7f8c8d;
+            --text-dark: #2c3e50;
+        }
+        
+        body {
+            background: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)), 
+                        url("https://images.unsplash.com/photo-1518780664697-55e3ad937233?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80") 
+                        no-repeat center center/cover;
+            color: var(--text-dark);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background-color: rgba(255, 255, 255, 0.98);
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+        
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, var(--bg-dark), #1a252f);
+            color: white;
+            padding: 30px 40px;
+            text-align: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .logo-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--client-location-color), var(--client-construction-color));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+        }
+        
+        .header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            color: #bdc3c7;
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        /* Client Type Selector */
+        .client-type-selector {
+            padding: 40px;
+            text-align: center;
+            background: var(--bg-light);
+        }
+        
+        .selector-title {
+            color: var(--bg-dark);
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+        
+        .client-types {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+        
+        .client-type-card {
+            width: 400px;
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 3px solid transparent;
+        }
+        
+        .client-type-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .client-type-card.active {
+            border-color: var(--accent-color);
+        }
+        
+        .card-header {
+            padding: 30px;
+            color: white;
+        }
+        
+        .location-header {
+            background: linear-gradient(135deg, var(--client-location-color), #2980b9);
+        }
+        
+        .construction-header {
+            background: linear-gradient(135deg, var(--client-construction-color), #27ae60);
+        }
+        
+        .card-icon {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .card-header h3 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+        
+        .card-content {
+            padding: 30px;
+        }
+        
+        .card-content ul {
+            list-style: none;
+            text-align: left;
+        }
+        
+        .card-content li {
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .card-content li:before {
+            content: "✓";
+            color: var(--client-construction-color);
+            font-weight: bold;
+        }
+        
+        .location-card .card-content li:before {
+            color: var(--client-location-color);
+        }
+        
+        .select-btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 50px;
+            background: var(--accent-color);
+            color: white;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .select-btn:hover {
+            background: #c0392b;
+            transform: scale(1.05);
+        }
+        
+        /* Dashboard Containers */
+        .dashboard-container {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .dashboard-container.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Client Dashboard Header */
+        .client-dashboard-header {
+            padding: 40px;
+            background: white;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .client-info {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .client-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #3498db, #2ecc71);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2.5rem;
+        }
+        
+        .client-stats {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .stat-box {
+            padding: 15px 25px;
+            background: var(--bg-light);
+            border-radius: 10px;
+            text-align: center;
+            min-width: 120px;
+        }
+        
+        .stat-value {
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+        
+        /* Menu Grid */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            padding: 40px;
+        }
+        
+        .menu-category {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            border-top: 5px solid;
+        }
+        
+        .category-header {
+            padding: 25px;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .category-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+        }
+        
+        .category-header h3 {
+            font-size: 1.5rem;
+        }
+        
+        .menu-links {
+            padding: 25px;
+        }
+        
+        .menu-link {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            margin-bottom: 12px;
+            background: var(--bg-light);
+            border-radius: 10px;
+            text-decoration: none;
+            color: var(--text-dark);
+            transition: all 0.3s ease;
+            border-left: 4px solid transparent;
+        }
+        
+        .menu-link:hover {
+            transform: translateX(10px);
+            background: white;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border-left-color: var(--accent-color);
+        }
+        
+        .menu-link i {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            color: white;
+            font-size: 1.2rem;
+        }
+        
+        .link-badge {
+            margin-left: auto;
+            background: var(--accent-color);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        
+        .link-description {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-top: 5px;
+            display: block;
+        }
+        
+        /* Progress Section */
+        .progress-section {
+            padding: 40px;
+            background: var(--bg-light);
+            margin: 40px;
+            border-radius: 15px;
+        }
+        
+        .progress-title {
+            color: var(--bg-dark);
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .progress-bar-container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .progress-bar {
+            height: 12px;
+            background: #ecf0f1;
+            border-radius: 6px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--client-construction-color), var(--client-location-color));
+            width: 0%;
+            transition: width 1s ease;
+        }
+        
+        .progress-steps {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+        
+        .progress-step {
+            text-align: center;
+            position: relative;
+            flex: 1;
+        }
+        
+        .step-icon {
+            width: 50px;
+            height: 50px;
+            background: #ecf0f1;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 10px;
+            color: var(--text-light);
+        }
+        
+        .step-active .step-icon {
+            background: var(--client-construction-color);
+            color: white;
+        }
+        
+        /* Footer */
+        .footer {
+            padding: 30px 40px;
+            background: var(--bg-dark);
+            color: white;
+            text-align: center;
+            border-top: 3px solid var(--accent-color);
+        }
+        
+        .quick-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin: 20px 0;
+        }
+        
+        .quick-link {
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .quick-link:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-3px);
+        }
+        
+        /* Responsive */
+        @media (max-width: 992px) {
+            .menu-grid {
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            }
+            
+            .client-types {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .client-type-card {
+                width: 100%;
+                max-width: 500px;
+            }
+            
+            .client-dashboard-header {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                border-radius: 10px;
+            }
+            
+            .header, .client-dashboard-header, .menu-grid, .progress-section {
+                padding: 20px;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .client-stats {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .logo {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .progress-steps {
+                flex-direction: column;
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-home"></i>
+                </div>
+                <div>
+                    <h1>MoMoBoUkAmI</h1>
+                    <p>Votre partenaire pour le logement et la construction</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Client Type Selection -->
+        <div class="client-type-selector">
+            <div class="selector-title">
+                <i class="fas fa-user-check"></i>
+                Quel type de client êtes-vous ?
+            </div>
+            
+            <div class="client-types">
+                <!-- Client Location -->
+                <div class="client-type-card location-card" id="locationClientCard">
+                    <div class="card-header location-header">
+                        <div class="card-icon">
+                            <i class="fas fa-search-location"></i>
+                        </div>
+                        <h3>Client Location/Recherche</h3>
+                        <p>Trouver et gérer votre logement</p>
+                    </div>
+                    <div class="card-content">
+                        <p>Je recherche un logement à louer ou à acheter</p>
+                        <ul>
+                            <li>Recherche de maisons/appartements</li>
+                            <li>Gestion des paiements de loyer</li>
+                            <li>Visites virtuelles et réelles</li>
+                            <li>Suivi des dossiers de location</li>
+                            <li>Assistance administrative</li>
+                        </ul>
+                        <button class="select-btn" onclick="selectClientType('location')">
+                            <i class="fas fa-door-open"></i>
+                            Choisir ce profil
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Client Construction -->
+                <div class="client-type-card construction-card" id="constructionClientCard">
+                    <div class="card-header construction-header">
+                        <div class="card-icon">
+                            <i class="fas fa-hard-hat"></i>
+                        </div>
+                        <h3>Client Construction/Projet</h3>
+                        <p>Construire votre maison de A à Z</p>
+                    </div>
+                    <div class="card-content">
+                        <p>Je veux construire ma maison avec accompagnement</p>
+                        <ul>
+                            <li>Étude de faisabilité du projet</li>
+                            <li>Suivi de construction pas à pas</li>
+                            <li>Gestion des budgets et paiements</li>
+                            <li>Coordination avec les artisans</li>
+                            <li>Accompagnement jusqu'au déménagement</li>
+                        </ul>
+                        <button class="select-btn" onclick="selectClientType('construction')">
+                            <i class="fas fa-tools"></i>
+                            Choisir ce profil
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Client Location Dashboard -->
+        <div id="location-dashboard" class="dashboard-container">
+            <div class="client-dashboard-header">
+                <div class="client-info">
+                    <div class="client-avatar" style="background: linear-gradient(135deg, var(--client-location-color), #2980b9);">
+                        <i class="fas fa-search-location"></i>
+                    </div>
+                    <div>
+                        <h2>Client Location/Recherche</h2>
+                        <p>Bienvenue dans votre espace de recherche et gestion de logement</p>
+                    </div>
+                </div>
+                <div class="client-stats">
+                    <div class="stat-box">
+                        <div class="stat-value">3</div>
+                        <div class="stat-label">Visites planifiées</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-value">1</div>
+                        <div class="stat-label">Dossier actif</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-value">850€</div>
+                        <div class="stat-label">Loyer mensuel</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="menu-grid">
+                <!-- Recherche de logement -->
+                <div class="menu-category" style="border-top-color: var(--client-location-color);">
+                    <div class="category-header" style="background: var(--client-location-color);">
+                        <div class="category-icon">
+                            <i class="fas fa-search"></i>
+                        </div>
+                        <h3>Recherche de Logement</h3>
+                    </div>
+                    <div class="menu-links">
+                        <a href="recherche-avancee" class="menu-link">
+                            <i class="fas fa-search-plus" style="background: var(--client-location-color);"></i>
+                            <div>
+                                <strong>Recherche avancée</strong>
+                                <span class="link-description">Filtrez selon vos critères (prix, localisation, surface...)</span>
+                            </div>
+                        </a>
+                        
+                        <a href="biens-favoris" class="menu-link">
+                            <i class="fas fa-heart" style="background: #e74c3c;"></i>
+                            <div>
+                                <strong>Mes favoris</strong>
+                                <span class="link-description">Consultez vos biens sauvegardés</span>
+                            </div>
+                            <span class="link-badge">12</span>
+                        </a>
+                        
+                        <a href="visites-virtuelles" class="menu-link">
+                            <i class="fas fa-vr-cardboard" style="background: var(--client-location-color);"></i>
+                            <div>
+                                <strong>Visites virtuelles</strong>
+                                <span class="link-description">Visitez les biens en 360° depuis chez vous</span>
+                            </div>
+                        </a>
+                        
+                        <a href="planifier-visite" class="menu-link">
+                            <i class="fas fa-calendar-check" style="background: var(--client-location-color);"></i>
+                            <div>
+                                <strong>Planifier une visite</strong>
+                                <span class="link-description">Prenez rendez-vous pour visiter un bien</span>
+                            </div>
+                            <span class="link-badge">3</span>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Gestion Location -->
+                <div class="menu-category" style="border-top-color: #f39c12;">
+                    <div class="category-header" style="background: #f39c12;">
+                        <div class="category-icon">
+                            <i class="fas fa-file-contract"></i>
+                        </div>
+                        <h3>Gestion Location</h3>
+                    </div>
+                    <div class="menu-links">
+                        <a href="dossier-location" class="menu-link">
+                            <i class="fas fa-folder-open" style="background: #f39c12;"></i>
+                            <div>
+                                <strong>Mon dossier location</strong>
+                                <span class="link-description">Suivez l'avancement de votre dossier</span>
+                            </div>
+                        </a>
+                        
+                        <a href="contrats-location" class="menu-link">
+                            <i class="fas fa-file-signature" style="background: #f39c12;"></i>
+                            <div>
+                                <strong>Mes contrats</strong>
+                                <span class="link-description">Consultez et signez vos contrats</span>
+                            </div>
+                        </a>
+                        
+                        <a href="etat-des-lieux" class="menu-link">
+                            <i class="fas fa-clipboard-check" style="background: #f39c12;"></i>
+                            <div>
+                                <strong>État des lieux</strong>
+                                <span class="link-description">Générez et signez l'état des lieux</span>
+                            </div>
+                        </a>
+                        
+                        <a href="garantie-loyer" class="menu-link">
+                            <i class="fas fa-shield-alt" style="background: #f39c12;"></i>
+                            <div>
+                                <strong>Garantie loyer impayé</strong>
+                                <span class="link-description">Souscrivez à une garantie</span>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Paiements & Finances -->
+                <div class="menu-category" style="border-top-color: #9b59b6;">
+                    <div class="category-header" style="background: #9b59b6;">
+                        <div class="category-icon">
+                            <i class="fas fa-credit-card"></i>
+                        </div>
+                        <h3>Paiements & Finances</h3>
+                    </div>
+                    <div class="menu-links">
+                        <a href="paiement-loyer" class="menu-link">
+                            <i class="fas fa-money-bill-wave" style="background: #9b59b6;"></i>
+                            <div>
+                                <strong>Payer mon loyer</strong>
+                                <span class="link-description">Effectuez votre paiement de loyer en ligne</span>
+                            </div>
+                        </a>
+                        
+                        <a href="historique-paiements" class="menu-link">
+                            <i class="fas fa-history" style="background: #9b59b6;"></i>
+                            <div>
+                                <strong>Historique des paiements</strong>
+                                <span class="link-description">Consultez tous vos paiements passés</span>
+                            </div>
+                        </a>
+                        
+                        <a href="quittances-loyer" class="menu-link">
+                            <i class="fas fa-file-invoice" style="background: #9b59b6;"></i>
+                            <div>
+                                <strong>Mes quittances</strong>
+                                <span class="link-description">Téléchargez vos quittances de loyer</span>
+                            </div>
+                        </a>
+                        
+                        <a href="depot-garantie" class="menu-link">
+                            <i class="fas fa-lock" style="background: #9b59b6;"></i>
+                            <div>
+                                <strong>Dépôt de garantie</strong>
+                                <span class="link-description">Suivez votre dépôt de garantie</span>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Services & Assistance -->
+                <div class="menu-category" style="border-top-color: #1abc9c;">
+                    <div class="category-header" style="background: #1abc9c;">
+                        <div class="category-icon">
+                            <i class="fas fa-concierge-bell"></i>
+                        </div>
+                        <h3>Services & Assistance</h3>
+                    </div>
+                    <div class="menu-links">
+                        <a href="demande-intervention" class="menu-link">
+                            <i class="fas fa-tools" style="background: #1abc9c;"></i>
+                            <div>
+                                <strong>Demande d'intervention</strong>
+                                <span class="link-description">Signalez un problème dans votre logement</span>
+                            </div>
+                        </a>
+                        
+                        <a href="assurance-habitation" class="menu-link">
+                            <i class="fas fa-home" style="background: #1abc9c;"></i>
+                            <div>
+                                <strong>Assurance habitation</strong>
+                                <span class="link-description">Souscrivez à une assurance</span>
+                            </div>
+                        </a>
+                        
+                        <a href="assistance-juridique" class="menu-link">
+                            <i class="fas fa-gavel" style="background: #1abc9c;"></i>
+                            <div>
+                                <strong>Assistance juridique</strong>
+                                <span class="link-description">Obtenez des conseils juridiques</span>
+                            </div>
+                        </a>
+                        
+                        <a href="messagerie-proprietaire" class="menu-link">
+                            <i class="fas fa-envelope" style="background: #1abc9c;"></i>
+                            <div>
+                                <strong>Contacter le propriétaire</strong>
+                                <span class="link-description">Messagez directement le propriétaire</span>
+                            </div>
+                            <span class="link-badge">2</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Progression recherche -->
+            <div class="progress-section">
+                <h3 class="progress-title">
+                    <i class="fas fa-chart-line"></i>
+                    Progression de votre recherche
+                </h3>
+                <div class="progress-bar-container">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                        <span>Début de recherche</span>
+                        <span>Signature bail</span>
+                        <span>Entrée dans les lieux</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="location-progress" style="width: 60%;"></div>
+                    </div>
+                    <div class="progress-steps">
+                        <div class="progress-step step-active">
+                            <div class="step-icon">
+                                <i class="fas fa-search"></i>
+                            </div>
+                            <div>Recherche active</div>
+                        </div>
+                        <div class="progress-step step-active">
+                            <div class="step-icon">
+                                <i class="fas fa-eye"></i>
+                            </div>
+                            <div>Visites effectuées</div>
+                        </div>
+                        <div class="progress-step">
+                            <div class="step-icon">
+                                <i class="fas fa-file-signature"></i>
+                            </div>
+                            <div>Dossier complet</div>
+                        </div>
+                        <div class="progress-step">
+                            <div class="step-icon">
+                                <i class="fas fa-key"></i>
+                            </div>
+                            <div>Clés en main</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Client Construction Dashboard -->
+        <div id="construction-dashboard" class="dashboard-container">
+            <div class="client-dashboard-header">
+                <div class="client-info">
+                    <div class="client-avatar" style="background: linear-gradient(135deg, var(--client-construction-color), #27ae60);">
+                        <i class="fas fa-hard-hat"></i>
+                    </div>
+                    <div>
+                        <h2>Client Construction/Projet</h2>
+                        <p>Bienvenue dans votre espace de suivi de construction</p>
+                    </div>
+                </div>
+                <div class="client-stats">
+                    <div class="stat-box">
+                        <div class="stat-value">65%</div>
+                        <div class="stat-label">Avancement projet</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-value">4</div>
+                        <div class="stat-label">Mois restants</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-value">285K€</div>
+                        <div class="stat-label">Budget total</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="menu-grid">
+                <!-- Suivi du projet -->
+                <div class="menu-category" style="border-top-color: var(--client-construction-color);">
+                    <div class="category-header" style="background: var(--client-construction-color);">
+                        <div class="category-icon">
+                            <i class="fas fa-project-diagram"></i>
+                        </div>
+                        <h3>Suivi du Projet</h3>
+                    </div>
+                    <div class="menu-links">
+                        <a href="tableau-bord-projet" class="menu-link">
+                            <i class="fas fa-tachometer-alt" style="background: var(--client-construction-color);"></i>
+                            <div>
+                                <strong>Tableau de bord projet</strong>
+                                <span class="link-description">Vue d'ensemble de votre projet</span>
+                            </div>
+                        </a>
+                        
+                        <a href="planning-construction" class="menu-link">
+                            <i class="fas fa-calendar-alt" style="background: var(--client-construction-color);"></i>
+                            <div>
+                                <strong>Planning de construction</strong>
+                                <span class="link-description">Calendrier détaillé des travaux</span>
+                            </div>
+                        </a>
+                        
+                        <a href="webcam-chantier" class="menu-link">
+                            <i class="fas fa-video" style="background: var(--client-construction-color);"></i>
+                            <div>
+                                <strong>Webcam chantier</strong>
+                                <span class="link-description">Suivez votre chantier en direct</span>
+                            </div>
+                        </a>
+                        
+                        <a href="rapports-journaliers" class="menu-link">
+                            <i class="fas fa-clipboard-list" style="background: var(--client-construction-color);"></i>
+                            <div>
+                                <strong>Rapports journaliers</strong>
+                                <span class="link-description">Consultez les comptes-rendus travaux</span>
+                            </div>
+                            <span class="link-badge">15</span>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Conception & Plans -->
+                <div class="menu-category" style="border-top-color: #3498db;">
+                    <div class="category-header" style="background: #3498db;">
+                        <div class="category-icon">
+                            <i class="fas fa-drafting-compass"></i>
+                        </div>
+                        <h3>Conception & Plans</h3>
+                    </div>
+                    <div class="menu-links">
+                        <a href="plans-architecturaux" class="menu-link">
+                            <i class="fas fa-drafting-compass" style="background: #3498db;"></i>
+                            <div>
+                                <strong>Plans architecturaux</strong>
+                                <span class="link-description">Consultez et modifiez les plans</span>
+                            </div>
+                        </a>
+                        
+                        <a href="visualisation-3d" class="menu-link">
+                            <i class="fas fa-cube" style="background: #3498db;"></i>
+                            <div>
+                                <strong>Visualisation 3D</strong>
+                                <span class="link-description">Visitez virtuellement votre future maison</span>
+                            </div>
+                        </a>
+                        
+                        <a href="choix-materiaux" class="menu-link">
+                            <i class="fas fa-palette" style="background: #3498db;"></i>
+                            <div>
+                                <strong>Choix des matériaux</strong>
+                                <span class="link-description">Sélectionnez finitions et matériaux</span>
+                            </div>
+                        </a>
+                        
+                        <a href="modifications-plans" class="menu-link">
+                            <i class="fas fa-edit" style="background: #3498db;"></i>
+                            <div>
+                                <strong>Demander une modification</strong>
+                                <span class="link-description">Proposez des changements aux plans</span>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Finances & Paiements -->
+                <div class="menu-category" style="border-top-color: #9b59b6;">
+                    <div class="category-header" style="background: #9b59b6;">
+                        <div class="category-icon">
+                            <i class="fas fa-file-invoice-dollar"></i>
+                        </div>
+                        <h3>Finances & Paiements</h3>
+                    </div>
+                    <div class="menu-links">
+                        <a href="budget-detaille" class="menu-link">
+                            <i class="fas fa-calculator" style="background: #9b59b6;"></i>
+                            <div>
+                                <strong>Budget détaillé</strong>
+                                <span class="link-description">Suivez votre budget poste par poste</span>
+                            </div>
+                        </a>
+                        
+                        <a href="paiements-travaux" class="menu-link">
+                            <i class="fas fa-money-check-alt" style="background: #9b59b6;"></i>
+                            <div>
+                                <strong>Paiements des travaux</strong>
+                                <span class="link-description">Effectuez vos paiements en ligne</span>
+                            </div>
+                        </a>
+                        
+                        <a href="factures-devis" class="menu-link">
+                            <i class="fas fa-file-invoice" style="background: #9b59b6;"></i>
+                            <div>
+                                <strong>Factures et devis</strong>
+                                <span class="link-description">Consultez tous vos documents financiers</span>
+                            </div>
+                        </a>
+                        
+                        <a href="simulateur-pret" class="menu-link">
+                            <i class="fas fa-chart-line" style="background: #9b59b6;"></i>
+                            <div>
+                                <strong>Simulateur de prêt</strong>
+                                <span class="link-description">Calculez vos mensualités de prêt</span>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Accompagnement -->
+                <div class="menu-category" style="border-top-color: #e74c3c;">
+                    <div class="category-header" style="background: #e74c3c;">
+                        <div class="category-icon">
+                            <i class="fas fa-hands-helping"></i>
+                        </div>
+                        <h3>Accompagnement</h3>
+                    </div>
+                    <div class="menu-links">
+                        <a href="mon-accompagnateur" class="menu-link">
+                            <i class="fas fa-user-tie" style="background: #e74c3c;"></i>
+                            <div>
+                                <strong>Mon accompagnateur dédié</strong>
+                                <span class="link-description">Contactez votre conseiller personnel</span>
+                            </div>
+                        </a>
+                        
+                        <a href="reunions-suivi" class="menu-link">
+                            <i class="fas fa-users" style="background: #e74c3c;"></i>
+                            <div>
+                                <strong>Réunions de suivi</strong>
+                                <span class="link-description">Planifiez une réunion avec l'équipe</span>
+                            </div>
+                            <span class="link-badge">1</span>
+                        </a>
+                        
+                        <a href="checklist-etapes" class="menu-link">
+                            <i class="fas fa-tasks" style="background: #e74c3c;"></i>
+                            <div>
+                                <strong>Checklist des étapes</strong>
+                                <span class="link-description">Suivez les étapes à valider</span>
+                            </div>
+                        </a>
+                        
+                        <a href="demenagement-preparation" class="menu-link">
+                            <i class="fas fa-truck-moving" style="background: #e74c3c;"></i>
+                            <div>
+                                <strong>Préparation déménagement</strong>
+                                <span class="link-description">Organisez votre déménagement</span>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Progression construction -->
+            <div class="progress-section">
+                <h3 class="progress-title">
+                    <i class="fas fa-hard-hat"></i>
+                    Progression de votre projet de construction
+                </h3>
+                <div class="progress-bar-container">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                        <span>Étude de faisabilité</span>
+                        <span>Gros œuvre</span>
+                        <span>Second œuvre</span>
+                        <span>Finitions</span>
+                        <span>Déménagement</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="construction-progress" style="width: 65%;"></div>
+                    </div>
+                    <div class="progress-steps">
+                        <div class="progress-step step-active">
+                            <div class="step-icon">
+                                <i class="fas fa-file-alt"></i>
+                            </div>
+                            <div>Études</div>
+                        </div>
+                        <div class="progress-step step-active">
+                            <div class="step-icon">
+                                <i class="fas fa-drafting-compass"></i>
+                            </div>
+                            <div>Plans</div>
+                        </div>
+                        <div class="progress-step step-active">
+                            <div class="step-icon">
+                                <i class="fas fa-hard-hat"></i>
+                            </div>
+                            <div>Gros œuvre</div>
+                        </div>
+                        <div class="progress-step">
+                            <div class="step-icon">
+                                <i class="fas fa-paint-roller"></i>
+                            </div>
+                            <div>Second œuvre</div>
+                        </div>
+                        <div class="progress-step">
+                            <div class="step-icon">
+                                <i class="fas fa-key"></i>
+                            </div>
+                            <div>Clé en main</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <div class="footer">
+            <p>© 2025 MoMoBoUkAmI - Plateforme Complète de Logement et Construction</p>
+            <div class="quick-links">
+                <a href="accueil" class="quick-link">Accueil</a>
+                <a href="about" class="quick-link">À propos</a>
+                <a href="contact" class="quick-link">Contact</a>
+                <a href="faq" class="quick-link">FAQ</a>
+                <a href="mentions-legales" class="quick-link">Mentions légales</a>
+                <a href="confidentialite" class="quick-link">Confidentialité</a>
+            </div>
+            <p style="margin-top: 20px; color: #bdc3c7; font-size: 0.9rem;">
+                <i class="fas fa-shield-alt"></i> Vos données sont sécurisées et cryptées
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Sélection du type de client
+        function selectClientType(clientType) {
+            // Masquer tous les dashboards
+            document.getElementById('location-dashboard').classList.remove('active');
+            document.getElementById('construction-dashboard').classList.remove('active');
+            
+            // Supprimer la classe active de toutes les cartes
+            document.getElementById('locationClientCard').classList.remove('active');
+            document.getElementById('constructionClientCard').classList.remove('active');
+            
+            // Afficher le dashboard sélectionné
+            if (clientType === 'location') {
+                document.getElementById('location-dashboard').classList.add('active');
+                document.getElementById('locationClientCard').classList.add('active');
+                
+                // Animation de la barre de progression
+                animateProgressBar('location-progress', 60);
+                
+                // Sauvegarder le choix
+                localStorage.setItem('clientType', 'location');
+            } else {
+                document.getElementById('construction-dashboard').classList.add('active');
+                document.getElementById('constructionClientCard').classList.add('active');
+                
+                // Animation de la barre de progression
+                animateProgressBar('construction-progress', 65);
+                
+                // Sauvegarder le choix
+                localStorage.setItem('clientType', 'construction');
+            }
+            
+            // Masquer le sélecteur
+            document.querySelector('.client-type-selector').style.display = 'none';
+        }
+        
+        // Animation de la barre de progression
+        function animateProgressBar(elementId, targetPercentage) {
+            const progressBar = document.getElementById(elementId);
+            let width = 0;
+            const interval = setInterval(() => {
+                if (width >= targetPercentage) {
+                    clearInterval(interval);
+                } else {
+                    width++;
+                    progressBar.style.width = width + '%';
+                }
+            }, 20);
+        }
+        
+        // Charger le type de client sauvegardé
+        window.addEventListener('load', function() {
+            const savedClientType = localStorage.getItem('clientType');
+            if (savedClientType) {
+                selectClientType(savedClientType);
+            }
+        });
+        
+        // Retour au sélecteur de type
+        function returnToSelector() {
+            // Afficher le sélecteur
+            document.querySelector('.client-type-selector').style.display = 'block';
+            
+            // Masquer tous les dashboards
+            document.getElementById('location-dashboard').classList.remove('active');
+            document.getElementById('construction-dashboard').classList.remove('active');
+            
+            // Supprimer la classe active de toutes les cartes
+            document.getElementById('locationClientCard').classList.remove('active');
+            document.getElementById('constructionClientCard').classList.remove('active');
+            
+            // Effacer le choix sauvegardé
+            localStorage.removeItem('clientType');
+        }
+        
+        // Simulation de permissions backend
+        const clientPermissions = {
+            location: [
+                'recherche-avancee', 'biens-favoris', 'visites-virtuelles', 'planifier-visite',
+                'dossier-location', 'contrats-location', 'etat-des-lieux', 'garantie-loyer',
+                'paiement-loyer', 'historique-paiements', 'quittances-loyer', 'depot-garantie',
+                'demande-intervention', 'assurance-habitation', 'assistance-juridique', 'messagerie-proprietaire'
+            ],
+            construction: [
+                'tableau-bord-projet', 'planning-construction', 'webcam-chantier', 'rapports-journaliers',
+                'plans-architecturaux', 'visualisation-3d', 'choix-materiaux', 'modifications-plans',
+                'budget-detaille', 'paiements-travaux', 'factures-devis', 'simulateur-pret',
+                'mon-accompagnateur', 'reunions-suivi', 'checklist-etapes', 'demenagement-preparation'
+            ]
+        };
+        
+        // Vérification des permissions pour les liens
+        document.querySelectorAll('.menu-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                const clientType = localStorage.getItem('clientType');
+                const linkHref = this.getAttribute('href');
+                
+                if (!clientPermissions[clientType] || !clientPermissions[clientType].includes(linkHref)) {
+                    e.preventDefault();
+                    alert('Accès restreint : Cette fonctionnalité n\'est pas disponible pour votre profil client.');
+                    return false;
+                }
+                
+                // Simulation de chargement
+                const originalText = this.innerHTML;
+                this.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Chargement...';
+                this.style.pointerEvents = 'none';
+                
+                setTimeout(() => {
+                    this.innerHTML = originalText;
+                    this.style.pointerEvents = 'auto';
+                    console.log('Navigation vers:', linkHref);
+                    // Ici, on aurait normalement une redirection réelle
+                }, 1000);
+                
+                return true;
+            });
+        });
+        
+        // Ajouter un bouton de retour au sélecteur dans chaque dashboard
+        const dashboards = ['location-dashboard', 'construction-dashboard'];
+        dashboards.forEach(dashboardId => {
+            const dashboard = document.getElementById(dashboardId);
+            const header = dashboard.querySelector('.client-dashboard-header');
+            
+            const backButton = document.createElement('button');
+            backButton.innerHTML = '<i class="fas fa-arrow-left"></i> Changer de profil';
+            backButton.style.cssText = `
+                padding: 10px 20px;
+                background: transparent;
+                border: 2px solid var(--accent-color);
+                color: var(--accent-color);
+                border-radius: 50px;
+                cursor: pointer;
+                font-weight: 600;
+                transition: all 0.3s ease;
+                display: flex;
+                align-items: center;
+                gap: 8px;
+            `;
+            
+            backButton.addEventListener('mouseenter', function() {
+                this.style.background = 'var(--accent-color)';
+                this.style.color = 'white';
+            });
+            
+            backButton.addEventListener('mouseleave', function() {
+                this.style.background = 'transparent';
+                this.style.color = 'var(--accent-color)';
+            });
+            
+            backButton.addEventListener('click', returnToSelector);
+            
+            if (header) {
+                header.appendChild(backButton);
+            }
+        });
+    </script>
+</body>
+</html>
